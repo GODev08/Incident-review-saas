@@ -1,0 +1,27 @@
+{
+  "name": "incident-review-saas",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "postinstall": "npm run build -w @irs/shared",
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w @irs/api\" \"npm run dev -w @irs/web\"",
+    "build": "npm run build -w @irs/shared && npm run build -w @irs/web",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p api/tsconfig.json --noEmit && tsc -p scripts/tsconfig.json --noEmit",
+    "db:up": "docker compose up -d --wait db",
+    "db:check-isolation": "tsx scripts/check-isolation.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}
